@@ -1,0 +1,25 @@
+# 开发环境配置
+spring:
+  ai:
+    openai:
+      base-url: https://api.openai.com
+      api-key: ${LLM_API_KEY:sk-xxx}
+      chat:
+        options:
+          model: gpt-4o
+          temperature: 0.7
+
+autochat:
+  intent:
+    confidence-threshold: 0.7
+  memory:
+    session:
+      recent-message-limit: 10
+    rag:
+      retrieval-top-k: 5
+  compliance:
+    sensitive-words-path: classpath:sensitive-words.txt
+
+logging:
+  level:
+    com.autochat: DEBUG

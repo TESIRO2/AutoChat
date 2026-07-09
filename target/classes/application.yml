@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: auto-chat-agent
+
+  # LLM 配置
+  ai:
+    openai:
+      base-url: ${LLM_BASE_URL:https://api.openai.com}
+      api-key: ${LLM_API_KEY:sk-xxx}
+      chat:
+        options:
+          model: ${LLM_MODEL:gpt-4o}
+          temperature: 0.7
+          max-tokens: 2048
+
+# AutoChat 自定义配置
+autochat:
+  # 意图识别
+  intent:
+    confidence-threshold: 0.7
+
+  # 记忆系统
+  memory:
+    session:
+      recent-message-limit: 10
+    rag:
+      retrieval-top-k: 5
+      dense-top-k: 20
+      sparse-top-k: 20
+      kg-top-k: 10
+
+  # 合规审查
+  compliance:
+    sensitive-words-path: classpath:sensitive-words.txt
+    max-auto-fix-attempts: 1
+
+logging:
+  level:
+    com.autochat: DEBUG
+    org.springframework.ai: INFO
